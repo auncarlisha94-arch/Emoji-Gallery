@@ -4,61 +4,37 @@
 <head>
 <meta charset="UTF-8">
 <title>Expeditors Emoji Exhibition</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;800;900&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; padding: 0; height: 100vh; background: #0f1013; font-family: 'Montserrat', 'Noto Sans SC', sans-serif; color: #fff; display: flex; flex-direction: column; overflow: hidden; }
-  .control-panel { position: fixed; top: 20px; left: 20px; z-index: 1000; color: #bf953f; font-size: 11px; text-transform: uppercase; }
-  .control-item { margin-top: 10px; }
-  .btn-gold { background: linear-gradient(to right, #bf953f, #fcf6ba, #aa771c); border: none; color: #000; font-weight: 900; padding: 5px 12px; cursor: pointer; border-radius: 4px; margin: 0 2px; }
-  .header { text-align: center; padding: 3vh 0; z-index: 10; }
-  .header h1 { font-size: 32px; font-weight: 900; margin: 0; background: linear-gradient(to right, #bf953f, #fcf6ba); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .slider-container { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; width: 100%; overflow: hidden; }
-  .slider { display: flex; transition: transform 0.6s ease; width: 100%; }
+  body { margin: 0; background: #0f1013; color: #fff; font-family: 'Montserrat', sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; align-items: center; justify-content: center; }
+  .slider-container { width: 100%; height: 80vh; display: flex; align-items: center; justify-content: center; position: relative; }
+  .slider { display: flex; transition: transform 0.6s ease; width: 100%; height: 100%; }
   .slide { min-width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  iframe { width: 70vw; height: 50vh; border-radius: 12px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-  .caption { margin-top: 20px; text-align: center; }
-  .zh-text { font-size: 24px; font-weight: 900; }
-  .en-text { font-size: 14px; color: #b0b3b8; }
-  .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 30px; width: 50px; height: 50px; cursor: pointer; border-radius: 50%; z-index: 100; }
+  /* 极简视频框：去掉了边框和控制，禁用交互 */
+  iframe { width: 80vw; height: 60vh; border: none; pointer-events: none; }
+  .caption { margin-top: 20px; text-align: center; font-size: 28px; font-weight: 800; color: #bf953f; }
+  .nav-btn { position: absolute; top: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; width: 60px; height: 60px; cursor: pointer; border-radius: 50%; z-index: 100; font-size: 24px; }
 </style>
 </head>
 <body>
-
-  <div class="control-panel">
-    <div class="control-item" id="mode-switch" style="cursor:pointer;">MODE: <span id="mode-text">AUTO</span></div>
-    <div class="control-item" id="music-switch" style="cursor:pointer;">MUSIC: <span id="music-text">OFF</span></div>
-    <div class="control-item">VOL: <button class="btn-gold" onclick="adjustVol(-0.1)">-</button> <button class="btn-gold" onclick="adjustVol(0.1)">+</button></div>
-    <div class="control-item"><button class="btn-gold" onclick="toggleFS()">FULL SCREEN</button></div>
-  </div>
-
-  <audio id="bg-music" loop><source src="Sunday_Morning_Porch.mp3" type="audio/mpeg"></audio>
-
-  <div class="header"><h1>🏆 Expeditors Emoji Winning Design 🏆</h1></div>
-
   <div class="slider-container">
-    <button class="nav-btn" style="left: 2%;" onclick="move(-1)">❮</button>
+    <button class="nav-btn" style="left: 30px;" onclick="move(-1)">❮</button>
     <div class="slider" id="slider">
-      <div class="slide"><iframe src="https://www.youtube.com/embed/Qevj7qWvGU4"></iframe><div class="caption"><div class="zh-text">早安</div><div class="en-text">GOOD MORNING</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/EylXm9fm9QA"></iframe><div class="caption"><div class="zh-text">收到</div><div class="en-text">ROGER THAT</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/rqH7Z-2wjVk"></iframe><div class="caption"><div class="zh-text">马上办</div><div class="en-text">ON IT IMMEDIATELY</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/dzNW4FiNuZg"></iframe><div class="caption"><div class="zh-text">报价已提交</div><div class="en-text">QUOTE SUBMITTED</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/0Z5FEc8k5DY"></iframe><div class="caption"><div class="zh-text">加油</div><div class="en-text">COME ON</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/R1kFjRdSUhg"></iframe><div class="caption"><div class="zh-text">燃起来</div><div class="en-text">LET'S FIRE UP</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/Atb39-PS2Sg"></iframe><div class="caption"><div class="zh-text">谢谢</div><div class="en-text">THANK YOU</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/2fItvi49ltI"></iframe><div class="caption"><div class="zh-text">假期愉快</div><div class="en-text">HAVE A GREAT HOLIDAY</div></div></div>
-      <div class="slide"><iframe src="https://www.youtube.com/embed/sC4ipF5E72M"></iframe><div class="caption"><div class="zh-text">晚安</div><div class="en-text">GOOD NIGHT</div></div></div>
+      <!-- 视频参数说明：autoplay=1(自动), loop=1(循环), playlist=ID(循环必要), controls=0(无控制), modestbranding=1(去标), mute=1(静音) -->
+      <div class="slide"><iframe src="https://www.youtube.com/embed/Qevj7qWvGU4?autoplay=1&loop=1&playlist=Qevj7qWvGU4&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">早安</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/EylXm9fm9QA?autoplay=1&loop=1&playlist=EylXm9fm9QA&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">收到</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/rqH7Z-2wjVk?autoplay=1&loop=1&playlist=rqH7Z-2wjVk&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">马上办</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/dzNW4FiNuZg?autoplay=1&loop=1&playlist=dzNW4FiNuZg&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">报价已提交</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/0Z5FEc8k5DY?autoplay=1&loop=1&playlist=0Z5FEc8k5DY&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">加油</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/R1kFjRdSUhg?autoplay=1&loop=1&playlist=R1kFjRdSUhg&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">燃起来</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/Atb39-PS2Sg?autoplay=1&loop=1&playlist=Atb39-PS2Sg&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">谢谢</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/2fItvi49ltI?autoplay=1&loop=1&playlist=2fItvi49ltI&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">假期愉快</div></div>
+      <div class="slide"><iframe src="https://www.youtube.com/embed/sC4ipF5E72M?autoplay=1&loop=1&playlist=sC4ipF5E72M&controls=0&showinfo=0&rel=0&modestbranding=1&mute=1"></iframe><div class="caption">晚安</div></div>
     </div>
-    <button class="nav-btn" style="right: 2%;" onclick="move(1)">❯</button>
+    <button class="nav-btn" style="right: 30px;" onclick="move(1)">❯</button>
   </div>
-
   <script>
     let cur = 0;
-    const bgMusic = document.getElementById('bg-music');
     function move(d) { cur = (cur + d + 9) % 9; document.getElementById('slider').style.transform = `translateX(-${cur * 100}%)`; }
-    function adjustVol(delta) { bgMusic.volume = Math.min(Math.max(bgMusic.volume + delta, 0), 1); }
-    function toggleFS() { !document.fullscreenElement ? document.documentElement.requestFullscreen() : document.exitFullscreen(); }
-    document.getElementById('mode-switch').onclick = () => alert("自动播放已开启");
-    document.getElementById('music-switch').onclick = () => { bgMusic.paused ? bgMusic.play() : bgMusic.pause(); document.getElementById('music-text').innerText = bgMusic.paused ? "OFF" : "ON"; };
   </script>
 </body>
 </html>
